@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { useEffect } from "react";
+import { useRouter } from "next/router";
 
 import { useAuth } from "@/components/auth/auth-context";
 import { ProtectedRoute } from "@/components/auth/protected-route";
@@ -7,7 +9,16 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function AuthPage() {
-  const { user, status, isConfigured, errorMessage, signIn, signOut } = useAuth();
+  const router = useRouter();
+  const { user, status, isConfigured, isBusy, errorMessage, signIn, signOut } = useAuth();
+  const redirectPath =
+    typeof router.query.next === "string" ? decodeURIComponent(router.query.next) : null;
+
+  useEffect(() => {
+    if (status === "authenticated" && redirectPath) {
+      void router.replace(redirectPath);
+    }
+  }, [redirectPath, router, status]);
 
   return (
     <main className="container py-12">
@@ -28,14 +39,34 @@ export default function AuthPage() {
               Status: <Badge variant="secondary">{status}</Badge>
             </p>
             <p>Configured: {isConfigured ? "yes" : "no"}</p>
+            <p>Busy: {isBusy ? "yes" : "no"}</p>
             <p>User: {user?.email ?? "anonymous"}</p>
             {errorMessage ? <p className="text-rose-700">{errorMessage}</p> : null}
             <div className="flex gap-3">
-              <Button onClick={() => void signIn()}>Sign in with Google</Button>
-              <Button variant="outline" onClick={() => void signOut()}>
+              <Button
+                onClick={() => void signIn()}
+                disabled={!isConfigured || isBusy || status === "authenticated"}
+              >
+                {isBusy && status !== "authenticated" ? "Signing in..." : "Sign in with Google"}
+              </Button>
+              <Button
+                variant="outline"
+                onClick={() => void signOut()}
+                disabled={!isConfigured || isBusy || status !== "authenticated"}
+              >
                 Sign out
               </Button>
+              {status === "authenticated" ? (
+                <Button variant="secondary" onClick={() => void router.push(redirectPath ?? "/dashboard")}>
+                  Open private dashboard
+                </Button>
+              ) : null}
             </div>
+            {redirectPath ? (
+              <p className="text-xs text-slate-500">
+                After sign-in you will continue to: <code>{redirectPath}</code>
+              </p>
+            ) : null}
           </CardContent>
         </Card>
 

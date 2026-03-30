@@ -17,7 +17,8 @@ export function ProtectedRoute({
 
   useEffect(() => {
     if (status === "anonymous") {
-      void router.replace(redirectTo);
+      const nextPath = encodeURIComponent(router.asPath);
+      void router.replace(`${redirectTo}?next=${nextPath}`);
     }
   }, [redirectTo, router, status]);
 

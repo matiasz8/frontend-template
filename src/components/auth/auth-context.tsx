@@ -18,6 +18,7 @@ interface AuthContextValue {
   user: User | null;
   status: AuthStatus;
   isConfigured: boolean;
+  isBusy: boolean;
   errorMessage: string | null;
   signIn: () => Promise<void>;
   signOut: () => Promise<void>;
@@ -28,6 +29,7 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [status, setStatus] = useState<AuthStatus>("loading");
+  const [isBusy, setIsBusy] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const isConfigured = hasFirebaseClientConfig();
 
@@ -54,12 +56,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return;
     }
 
+    setIsBusy(true);
     setErrorMessage(null);
-    await signInWithGoogle().catch((error: unknown) => {
-      setErrorMessage(
-        error instanceof Error ? error.message : "Unable to sign in with Google.",
-      );
-    });
+    await signInWithGoogle()
+      .catch((error: unknown) => {
+        setErrorMessage(
+          error instanceof Error ? error.message : "Unable to sign in with Google.",
+        );
+      })
+      .finally(() => {
+        setIsBusy(false);
+      });
   }, [isConfigured]);
 
   const signOut = useCallback(async () => {
@@ -67,12 +74,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return;
     }
 
+    setIsBusy(true);
     setErrorMessage(null);
-    await signOutUser().catch((error: unknown) => {
-      setErrorMessage(
-        error instanceof Error ? error.message : "Unable to sign out.",
-      );
-    });
+    await signOutUser()
+      .catch((error: unknown) => {
+        setErrorMessage(
+          error instanceof Error ? error.message : "Unable to sign out.",
+        );
+      })
+      .finally(() => {
+        setIsBusy(false);
+      });
   }, [isConfigured]);
 
   const value = useMemo<AuthContextValue>(
@@ -80,11 +92,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       user,
       status,
       isConfigured,
+      isBusy,
       errorMessage,
       signIn,
       signOut,
     }),
-    [errorMessage, isConfigured, signIn, signOut, status, user],
+    [errorMessage, isBusy, isConfigured, signIn, signOut, status, user],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

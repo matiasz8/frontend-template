@@ -21,7 +21,7 @@ Deliverables:
 
 ## Phase 2 - Authentication Experience
 
-Status: pending
+Status: completed
 
 Scope:
 
