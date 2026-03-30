@@ -4,6 +4,10 @@
 
 Accepted
 
+## Scope
+
+Define the UI foundation strategy to balance delivery speed, accessibility, and visual differentiation.
+
 ## Context
 
 The boilerplate needs a fast implementation path without collapsing into generic SaaS UI. It also needs accessible primitives and a clear path to expressive 2026 visual language.
@@ -22,3 +26,7 @@ Use shadcn-style primitives as the implementation base and apply a token layer i
 
 - Expand the component set with dialog, drawer, form, input, tabs, and toast.
 - Add motion tokens and high-contrast token set.
+
+## Traceability
+
+- Related TRD: `../03-trd/TRD-001-billing-auth-foundation.md`

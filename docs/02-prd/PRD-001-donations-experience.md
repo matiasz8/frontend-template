@@ -1,5 +1,13 @@
 # PRD-001 Donations Experience
 
+## Status
+
+Completed
+
+## Scope
+
+Define the one-time donation experience for anonymous and authenticated users, including validation and reconciliation requirements.
+
 ## Problem
 
 Applications built from this template need a donation flow that works for anonymous and authenticated users without adding backend fragmentation or weak payment validation.
@@ -17,11 +25,11 @@ Applications built from this template need a donation flow that works for anonym
 - Tax handling across jurisdictions in v1.
 - Marketplace or multi-vendor splits in v1.
 
-## Primary journeys
+## Users and primary journeys
 
-1. Anonymous visitor chooses a preset amount and completes payment.
-2. Signed-in user donates and later sees donation history.
-3. User enters a custom amount and receives validation before payment intent creation.
+- Anonymous visitor: chooses a preset or custom amount and completes payment.
+- Authenticated user: donates and later views donation history.
+- Returning visitor: retries after a failed payment with clear feedback.
 
 ## Functional requirements
 
@@ -50,3 +58,8 @@ Applications built from this template need a donation flow that works for anonym
 - Payment intent is never created directly from the client.
 - Invalid donation amounts are rejected before Stripe receives the request.
 - Successful payments can be reconciled from webhook events.
+
+## Traceability
+
+- TRD: `../03-trd/TRD-001-billing-auth-foundation.md`
+- ARD: `../04-ard/ARD-003-accessibility-compliance.md`

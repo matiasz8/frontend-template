@@ -19,6 +19,12 @@ Que cualquier persona del equipo pueda entender el producto, encontrar decisione
 - `03-trd/`: decisiones tecnicas (como se implementa)
 - `04-ard/`: decisiones de arquitectura de largo plazo
 
+Cada carpeta tiene su propio indice:
+
+- `02-prd/README.md`
+- `03-trd/README.md`
+- `04-ard/README.md`
+
 ## Ruta recomendada de lectura
 
 1. `00-roadmap/where-to-find-what.md`

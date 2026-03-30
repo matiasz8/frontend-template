@@ -1,5 +1,13 @@
 # TRD-001 Billing And Auth Foundation
 
+## Status
+
+Completed
+
+## Scope
+
+Define technical contracts, integration points, and operational constraints for auth, donations, webhooks, and system health.
+
 ## Overview
 
 This boilerplate combines Firebase Authentication with Stripe one-time donations. App routes provide server-side orchestration and validation.
@@ -62,8 +70,21 @@ GET /api/system/health
 - Duplicate webhook delivery is idempotently ignored.
 - Firestore persistence failures are logged with event context.
 
+## Observability
+
+- `/api/system/health` exposes readiness status for key integrations.
+- Webhook processing records event logs for audit and troubleshooting.
+- Validation errors return actionable messages for development diagnostics.
+
 ## Test strategy
 
 - Unit tests for request validation.
 - Integration tests for payment intent route and webhook route.
 - Manual Stripe CLI verification in local development.
+
+## Traceability
+
+- PRD: `../02-prd/PRD-001-donations-experience.md`
+- PRD: `../02-prd/PRD-002-firebase-auth-experience.md`
+- ARD: `../04-ard/ARD-002-ai-provider-abstraction.md`
+- ARD: `../04-ard/ARD-003-accessibility-compliance.md`

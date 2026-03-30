@@ -1,5 +1,13 @@
 # PRD-002 Firebase Auth Experience
 
+## Status
+
+Completed
+
+## Scope
+
+Define the baseline authentication experience using Firebase Google OAuth, session state handling, and protected route behavior.
+
 ## Problem
 
 Applications built from this boilerplate need a reliable authentication baseline that supports fast onboarding and secure access control without introducing backend lock-in for every product.
@@ -17,11 +25,11 @@ Applications built from this boilerplate need a reliable authentication baseline
 - Password-based auth in v1.
 - Full profile management UI in v1.
 
-## Primary journeys
+## Users and primary journeys
 
-1. Anonymous user signs in with Google and lands in an authenticated state.
-2. Authenticated user signs out and returns to anonymous state.
-3. Anonymous user attempts to access a protected page and is redirected to a safe route.
+- Anonymous user: signs in with Google and reaches authenticated state.
+- Authenticated user: signs out and returns to anonymous state.
+- Anonymous user: tries a protected route and gets redirected with continuation path.
 
 ## Functional requirements
 
@@ -48,3 +56,8 @@ Applications built from this boilerplate need a reliable authentication baseline
 - No page crashes when Firebase client env vars are missing.
 - Sign-in and sign-out actions update UI state in real time.
 - Protected route guard prevents anonymous access.
+
+## Traceability
+
+- TRD: `../03-trd/TRD-001-billing-auth-foundation.md`
+- ARD: `../04-ard/ARD-003-accessibility-compliance.md`
