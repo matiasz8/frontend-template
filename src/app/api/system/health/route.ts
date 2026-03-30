@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 
-import { getAIProvider } from "@/lib/ai/provider";
+import { getAIProviderStatus } from "@/lib/ai/provider";
 import { hasFirebaseAdminConfig } from "@/lib/firebase/admin";
 import { hasFirebaseClientConfig } from "@/lib/firebase/client";
 import { hasStripeConfig } from "@/lib/stripe/config";
 
 export async function GET() {
-  const aiProvider = getAIProvider();
+  const aiProvider = getAIProviderStatus();
 
   return NextResponse.json({
     ok: true,
@@ -14,7 +14,8 @@ export async function GET() {
       firebaseClient: hasFirebaseClientConfig(),
       firebaseAdmin: hasFirebaseAdminConfig(),
       stripe: hasStripeConfig(),
-      aiProvider: aiProvider.name,
+      aiProvider: aiProvider.selectedProvider,
+      aiReady: aiProvider.hasCredentials,
     },
   });
 }

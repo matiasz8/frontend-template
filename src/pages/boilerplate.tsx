@@ -27,6 +27,7 @@ interface HealthResponse {
     firebaseAdmin: boolean;
     stripe: boolean;
     aiProvider: string;
+    aiReady: boolean;
   };
 }
 
@@ -103,6 +104,9 @@ export default function BoilerplatePage() {
             <Button asChild variant="outline">
               <Link href="/">Back to current landing</Link>
             </Button>
+            <Button asChild variant="outline">
+              <Link href="/ai">Open AI playground</Link>
+            </Button>
           </div>
         </div>
       </section>
@@ -154,6 +158,9 @@ export default function BoilerplatePage() {
                 </div>
                 <p className="text-sm text-slate-600">
                   Provider abstraction is active with a safe mock fallback.
+                </p>
+                <p className="mt-2 text-xs text-slate-500">
+                  Ready: {health?.services.aiReady ? "yes" : "no"}
                 </p>
               </div>
             </div>

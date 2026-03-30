@@ -14,3 +14,8 @@ export interface AIProvider {
   name: string;
   generateText(messages: AIMessage[]): Promise<AITextResponse>;
 }
+
+export interface AIProviderStatus {
+  selectedProvider: "mock" | "openai" | "anthropic";
+  hasCredentials: boolean;
+}
