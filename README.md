@@ -1,41 +1,26 @@
 # Frontend Boilerplate
 
-Reusable Next.js boilerplate for product teams that want a modern front-end base with:
+Plantilla reusable de Next.js para construir productos con:
 
-- Firebase authentication foundation
-- Stripe one-time donations foundation
-- AI provider abstraction
-- shadcn-style UI primitives
-- product and architecture governance with phased PRD, TRD, and ARD documents
+- autenticacion con Firebase
+- donaciones one-time con Stripe
+- capa de abstraccion para proveedores de IA
+- componentes UI reutilizables
+- documentacion de producto, tecnica y arquitectura para trabajar en equipo
 
-## Current implementation status
+## Estado actual
 
-This repository now includes the first implementation slice:
+El roadmap de 6 fases esta completado.
 
-- environment contract in .env.example
-- server-side Stripe route skeletons
-- Firebase client and admin setup helpers
-- provider-agnostic AI service contract
-- governance documents in docs/
-- roadmap by phases in docs/00-roadmap/phases.md
+- auth flow listo (Google OAuth + rutas protegidas)
+- donations flow listo (payment intent + confirmacion)
+- webhooks con persistencia e idempotencia
+- endpoint de IA con validacion y rate limit
+- calidad base: lint, typecheck, test setup y quality gates
 
-## Stack
+Ver estado detallado en `docs/00-roadmap/phases.md`.
 
-- Next.js
-- React
-- TypeScript
-- Tailwind CSS
-- Firebase
-- Stripe
-- Zod
-
-## Getting started
-
-1. Use the project Node version.
-2. Install dependencies.
-3. Copy .env.example to .env.local.
-4. Fill Firebase and Stripe keys.
-5. Run the dev server.
+## Quick Start
 
 ```bash
 pnpm install
@@ -45,27 +30,30 @@ pnpm dev
 
 ## Scripts
 
-- pnpm dev
-- pnpm build
-- pnpm start
-- pnpm lint
-- pnpm typecheck
+- `pnpm dev`: inicia desarrollo
+- `pnpm build`: build de produccion
+- `pnpm start`: sirve build de produccion
+- `pnpm lint`: validacion ESLint
+- `pnpm typecheck`: validacion TypeScript
+- `pnpm test`: ejecucion de tests (Jest)
 
-## Project areas
+## Ruta de documentacion (empezar aqui)
 
-- src/pages: current marketing or legacy pages-router screens
-- src/app/api: route handlers for server-side integrations
-- src/components/ui: reusable primitives
-- src/lib: shared services and domain utilities
-- docs/00-roadmap: implementation phases and execution order
-- docs/01-governance: governance rules for PRD/TRD/ARD
-- docs/02-prd: Product Requirements Documents
-- docs/03-trd: Technical Requirements Documents
-- docs/04-ard: Architecture Record Documents
+1. `docs/README.md` (mapa general)
+2. `docs/00-roadmap/where-to-find-what.md` (que leer segun tarea)
+3. `docs/00-roadmap/phases.md` (estado de implementacion)
+4. `docs/01-governance/governance-workflow.md` (reglas para cambios)
 
-## Next implementation slices
+## Estructura del proyecto
 
-- add auth context and Google sign-in UI
-- add donation modal and checkout UI
-- persist webhook events to Firestore
-- add real OpenAI and Anthropic providers behind the abstraction
+- `src/pages`: vistas de pages router
+- `src/app/api`: endpoints server-side
+- `src/components`: componentes reutilizables
+- `src/lib`: integraciones y logica de dominio
+- `docs`: documentacion operativa para producto y desarrollo
+
+## Documentos operativos
+
+- `TESTING.md`: estrategia y patron de tests
+- `RELEASE.md`: checklist de release
+- `.github/workflows/quality-gates.yml`: quality gates CI

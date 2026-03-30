@@ -1,24 +1,60 @@
-# Documentation Index
+# Documentation Hub
 
-This folder is organized to make product, technical, and architectural decisions easy to find.
+## Objetivo
 
-## Structure
+Que cualquier persona del equipo pueda entender el producto, encontrar decisiones tecnicas rapido y empezar a contribuir sin perder tiempo.
 
-- `00-roadmap`: implementation phases and execution order
-- `01-governance`: documentation standards and process
-- `02-prd`: Product Requirements Documents
-- `03-trd`: Technical Requirements Documents
-- `04-ard`: Architecture Record Documents
+## Que vas a lograr con esta carpeta
 
-## Start here
+- ubicar rapido que documento leer para cada tarea
+- entender el estado real del proyecto
+- saber como proponer cambios de producto, tecnica o arquitectura
+- mantener consistencia entre implementacion y documentacion
 
-1. `00-roadmap/phases.md`
-2. `01-governance/governance-workflow.md`
-3. The current baseline set:
+## Estructura
 
-- `02-prd/PRD-001-donations-experience.md`
-- `02-prd/PRD-002-firebase-auth-experience.md`
-- `03-trd/TRD-001-billing-auth-foundation.md`
-- `04-ard/ARD-001-design-system-strategy.md`
-- `04-ard/ARD-002-ai-provider-abstraction.md`
-- `04-ard/ARD-003-accessibility-compliance.md`
+- `00-roadmap/`: estado del proyecto, fases, checklists y guias de navegacion
+- `01-governance/`: reglas y flujo para crear/actualizar PRD, TRD, ARD
+- `02-prd/`: decisiones de producto (que y para quien)
+- `03-trd/`: decisiones tecnicas (como se implementa)
+- `04-ard/`: decisiones de arquitectura de largo plazo
+
+## Ruta recomendada de lectura
+
+1. `00-roadmap/where-to-find-what.md`
+2. `00-roadmap/phases.md`
+3. `01-governance/governance-workflow.md`
+4. PRD/TRD/ARD del area que vas a tocar
+
+## Rutas por perfil
+
+### Si sos nuevo en el repo
+
+1. `00-roadmap/where-to-find-what.md`
+2. `00-roadmap/phases.md`
+3. `../README.md`
+
+### Si vas a tocar producto
+
+1. `02-prd/`
+2. `03-trd/`
+3. `04-ard/`
+
+### Si vas a tocar backend o integraciones
+
+1. `03-trd/TRD-001-billing-auth-foundation.md`
+2. `04-ard/ARD-002-ai-provider-abstraction.md`
+3. `00-roadmap/phase-4-checklist.md`
+
+### Si vas a preparar release
+
+1. `../TESTING.md`
+2. `../RELEASE.md`
+3. `00-roadmap/phase-6-checklist.md`
+
+## Convenciones
+
+- cada cambio relevante debe dejar trazabilidad en PRD, TRD o ARD
+- evitar documentos largos sin indice ni objetivo
+- priorizar checklists cortos y accionables
+- mantener estado actualizado (completed, in progress, pending)

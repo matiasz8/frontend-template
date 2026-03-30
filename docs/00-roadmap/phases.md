@@ -2,6 +2,17 @@
 
 This roadmap defines implementation order for the reusable boilerplate.
 
+## Status Snapshot
+
+| Phase | Name | Status |
+| --- | --- | --- |
+| 1 | Foundation and Governance | completed |
+| 2 | Authentication Experience | completed |
+| 3 | Donations Experience | completed |
+| 4 | Webhook Persistence and Reconciliation | completed |
+| 5 | AI Provider Enablement | completed |
+| 6 | Quality and Compliance Hardening | completed |
+
 ## Phase 1 - Foundation and Governance
 
 Status: completed
