@@ -13,6 +13,7 @@ export interface DonationRecord {
   currency: string;
   donorType: DonorType;
   stripePaymentIntentId: string;
+  stripeEventId: string;
   status: string;
   userId?: string;
   note?: string;
