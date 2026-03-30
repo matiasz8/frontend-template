@@ -1,10 +1,14 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { Elements } from "@stripe/react-stripe-js";
 
 import { useAuth } from "@/components/auth/auth-context";
+import { CheckoutForm } from "@/components/donations/checkout-form";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { clientEnv } from "@/lib/env";
+import { hasStripePublishableKey, stripePromise } from "@/lib/stripe/client";
 
 const PRESET_AMOUNTS_USD = [5, 10, 25, 50];
 
@@ -21,6 +25,8 @@ export default function DonatePage() {
   const [customAmountUsd, setCustomAmountUsd] = useState<string>("");
   const [note, setNote] = useState<string>("");
   const [response, setResponse] = useState<PaymentIntentResponse | null>(null);
+  const [clientSecret, setClientSecret] = useState<string | null>(null);
+  const [confirmedPaymentIntentId, setConfirmedPaymentIntentId] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const donorType = status === "authenticated" ? "authenticated" : "anonymous";
@@ -37,6 +43,8 @@ export default function DonatePage() {
   async function createPaymentIntent() {
     setIsSubmitting(true);
     setResponse(null);
+    setClientSecret(null);
+    setConfirmedPaymentIntentId(null);
 
     try {
       const apiResponse = await fetch("/api/donations/create-payment-intent", {
@@ -53,6 +61,7 @@ export default function DonatePage() {
 
       const json = (await apiResponse.json()) as PaymentIntentResponse;
       setResponse(json);
+      setClientSecret(json.ok ? json.clientSecret ?? null : null);
     } catch (error) {
       setResponse({
         ok: false,
@@ -80,6 +89,9 @@ export default function DonatePage() {
           <CardContent className="space-y-4">
             <p className="text-sm text-slate-600">
               Session type: <Badge variant="secondary">{donorType}</Badge>
+            </p>
+            <p className="text-sm text-slate-600">
+              Stripe client configured: <Badge variant="secondary">{hasStripePublishableKey() ? "yes" : "no"}</Badge>
             </p>
 
             <div className="flex flex-wrap gap-2">
@@ -133,23 +145,60 @@ export default function DonatePage() {
             </div>
 
             <Button onClick={() => void createPaymentIntent()} disabled={isSubmitting}>
-              {isSubmitting ? "Creating payment intent..." : "Create payment intent"}
+              {isSubmitting ? "Preparing checkout..." : "Continue to payment"}
             </Button>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle>API response</CardTitle>
+            <CardTitle>Checkout</CardTitle>
           </CardHeader>
-          <CardContent>
-            {!response ? (
-              <p className="text-sm text-slate-600">No request sent yet.</p>
-            ) : (
-              <pre className="overflow-x-auto rounded-md bg-slate-900 p-4 text-xs text-slate-100">
-                {JSON.stringify(response, null, 2)}
-              </pre>
-            )}
+          <CardContent className="space-y-4">
+            {!response ? <p className="text-sm text-slate-600">Create a payment intent to initialize checkout.</p> : null}
+
+            {response && !response.ok ? (
+              <div className="rounded-md border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">
+                {response.message ?? "Unable to start checkout."}
+              </div>
+            ) : null}
+
+            {response?.ok && !hasStripePublishableKey() ? (
+              <div className="rounded-md border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
+                Payment intent was created, but client checkout is disabled until
+                `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` is configured.
+              </div>
+            ) : null}
+
+            {clientSecret && stripePromise ? (
+              <Elements
+                stripe={stripePromise}
+                options={{
+                  clientSecret,
+                  appearance: { theme: "stripe" },
+                }}
+              >
+                <CheckoutForm
+                  returnUrl={`${clientEnv.NEXT_PUBLIC_APP_URL}/donate`}
+                  onSuccess={(paymentIntentId) => setConfirmedPaymentIntentId(paymentIntentId)}
+                />
+              </Elements>
+            ) : null}
+
+            {confirmedPaymentIntentId ? (
+              <div className="rounded-md border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
+                Donation confirmed. Payment intent: <strong>{confirmedPaymentIntentId}</strong>
+              </div>
+            ) : null}
+
+            {response ? (
+              <details className="rounded-md border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
+                <summary className="cursor-pointer font-medium">Debug response</summary>
+                <pre className="mt-3 overflow-x-auto rounded-md bg-slate-900 p-4 text-xs text-slate-100">
+                  {JSON.stringify(response, null, 2)}
+                </pre>
+              </details>
+            ) : null}
           </CardContent>
         </Card>
       </div>

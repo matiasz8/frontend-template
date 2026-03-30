@@ -31,7 +31,7 @@ Scope:
 
 ## Phase 3 - Donations Experience
 
-Status: pending
+Status: completed
 
 Scope:
 
