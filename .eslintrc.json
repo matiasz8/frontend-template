@@ -1,3 +1,8 @@
 {
-  "extends": ["react-app", "prettier"]
+  "extends": ["next/core-web-vitals"],
+  "plugins": ["tailwindcss"],
+  "rules": {
+    "tailwindcss/no-custom-classname": "off",
+    "@next/next/no-img-element": "off"
+  }
 }
